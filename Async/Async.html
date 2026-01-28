@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="idName1"></p>
+    <p id="idName2"></p>
+    <p id="idName3"></p>
+    <p id="idName4"></p>
+    <p id="idName5"></p>
+</body>
+<script>
+function satu() {
+    document.getElementById("idName1").innerHTML = "Satu";
+    return 1;
+}
+function dua() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      document.getElementById("idName2").innerHTML = "Dua";
+      resolve(2);
+    }, 3000);
+  });
+}
+function tiga(a, b) {
+    let c = a + b
+    document.getElementById("idName3").innerHTML = c;
+    return c;
+}
+function empat(a, b) {
+    document.getElementById("idName4").innerHTML = "Empat";
+}
+function lima(a, b) {
+    let c = a + b + 2
+
+    setTimeout(() => {
+        document.getElementById("idName5").innerHTML = c;
+    }, 3050);
+    return c;
+}
+
+async function main() {
+  let a = satu();
+  let b = await dua();
+  tiga(a, b);
+  lima(a, b);
+}
+
+main();
+empat();
+
+</script>
+</html>
